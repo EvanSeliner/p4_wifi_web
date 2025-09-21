@@ -4,6 +4,9 @@ idf_component_register(
     SRCS
         "main.c"
         "cam.c"                      # <- stub/driver for cam_init/cam_get_jpeg
+        "webrtc_shim.c"
+        "webrtc_page.c"
+        "h264_helpers.c"
     INCLUDE_DIRS
         "."
     PRIV_REQUIRES
@@ -19,6 +22,7 @@ idf_component_register(
         espressif__esp_video
         espressif__esp_cam_sensor
         espressif__esp_h264
+        esp_peer
         mbedtls
     EMBED_FILES
         "index.html"

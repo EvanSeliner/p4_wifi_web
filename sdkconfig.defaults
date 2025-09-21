@@ -1,4 +1,5 @@
 CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=393216
 CONFIG_IDF_TARGET="esp32p4"
 
 # Camera: OV5647 on MIPI-CSI with XCLK via clock router
@@ -22,3 +23,11 @@ CONFIG_P4_DEBUG_ENABLE_I2C_SMOKE=n
 
 # WebSocket support for /ws endpoint
 CONFIG_HTTPD_WS_SUPPORT=y
+
+# Enable DTLS + SRTP support required by esp_peer WebRTC shim
+CONFIG_MBEDTLS_SSL_PROTO_DTLS=y
+CONFIG_MBEDTLS_SSL_DTLS_SRTP=y
+
+# Ensure flashing matches 32 MB part used on the board
+CONFIG_ESPTOOLPY_FLASHSIZE_32MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="32MB"
